@@ -10,8 +10,4 @@ vsc-extension-quickstart.md
 **/*.ts
 **/.vscode-test.*
 
-# Other Files exclude
-[Tt]mp*/**
-[Tt]mp**
-
-out/test/**
+tmp/**

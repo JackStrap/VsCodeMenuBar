@@ -1,18 +1,17 @@
 # jackmenubar README
 
-This is the xREADMEx for your extension "Jack's Menu Bar". After writing up a brief description, we recommend including the following sections.
+This is the extended README for your extension "Jack's Menu Bar". 
+After writing up a brief description, we recommend including the following sections.
 
-A sort of toolbar for Visual Studio Code.
+A Visual Studio Code extension that adds items to the Editor toolbar.
 <br />
 It's base on [JerryGoyal project](https://github.com/JerryGoyal/Shortcut-Menu-Bar-VSCode-Extension), thanks Jerry!
 
 ## Features
 
-Show buttons like beautify, save, toggle comment, toggle terminal etc to the editor menu bar in the Visual Studio Code.
+This extension adds Save, Save All, Beautify, Toggle Line Comment, Toggle Terminal, and Open Command Palette to the editor toolbar. Beautify formats the selection if there is one, or the whole file otherwise.
 
-For example if there is an image subfolder under your extension project workspace:
-
-![vscodemenubar](images/vsCodeMenuBar.png)
+![vscodemenubar](https://raw.githubusercontent.com/JackStrap/VsCodeMenuBar/master/images/vsCodeMenuBar.png)
 
 > Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
 
@@ -23,22 +22,23 @@ For example if there is an image subfolder under your extension project workspac
 
 ## Extension Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+Each setting controls whether its button appears in the editor toolbar.
 
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+| Button | Setting | Default |
+| --- | --- | --- |
+| Save | `workbench.action.files.save` | `true` |
+| Save All | `workbench.action.files.saveAll` | `true` |
+| Beautify | `editor.action.formatSelection` | `true` |
+| Toggle Line Comment | `extension.lineComment` | `true` |
+| Toggle Terminal | `workbench.action.terminal.toggleTerminal` | `false` |
+| Open Command Palette | `workbench.action.showCommands` | `false` |
 ---
 
 ## Build / Compile
 > * `npm run compile`
 > * `vsce package`
-> * `code --install-extension jackmenubar-0.0.5.vsix`
+> * `code --install-extension jackmenubar-0.2.0.vsix`
 ---
-
 
 ## Known Issues
 
@@ -47,6 +47,10 @@ Calling out known issues can help limit users opening duplicate issues against y
 ## Release Notes
 
 Users appreciate release notes as you update your extension.
+
+### 0.2.0
+
+Updated extension to improve functionality and fix minor issues.
 
 ### 0.1.0
 
@@ -57,7 +61,6 @@ Start rendering button at the second group navigation.
 Initial release of `Jack's Menu Bar`
 
 ---
-<br/>
 
 ## Following extension guidelines
 

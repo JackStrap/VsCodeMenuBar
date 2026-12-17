@@ -1,30 +1,23 @@
 {
   "name": "jackmenubar",
   "displayName": "Jack's Menu Bar",
-  "description": "A sort of toolbar, add items to the menu bar.",
-  "version": "0.1.0",
+  "description": "Add items to the Editor toolbar.",
+  "version": "0.3.0",
   "publisher": "JackStrap",
   "author": {
     "name": "Jack Strapopoulos"
   },
   "engines": {
-    "vscode": "^1.97.0"
+    "vscode": "^1.150.0"
   },
+  "categories": [
+    "Other"
+  ],
   "icon": "images/JackMenuBar.jpg",
   "repository": {
     "type": "git",
     "url": "https://github.com/JackStrap/VsCodeMenuBar.git"
   },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [
-    "onCommand:extension.save",
-    "onCommand:extension.saveAll",
-    "onCommand:extension.beautify",
-    "onCommand:extension.lineComment",
-    "onCommand:extension.toggleTerminal"
-  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -42,7 +35,7 @@
       },
       {
         "command": "extension.beautify",
-        "title": "Beautify--json--symbol-object--bracket",
+        "title": "Beautify",
         "category": "menubar",
         "icon": "$(json)"
       },
@@ -51,7 +44,7 @@
         "title": "Toggle Line Comment",
         "category": "menubar",
         "icon": {
-          "light": "images/commentLine_light.svg",
+          "light": "images/commentLine_dark.svg",
           "dark": "images/commentLine.svg"
         }
       },
@@ -63,7 +56,7 @@
       },
       {
         "command": "extension.showCommands",
-        "title": "Open command pallet",
+        "title": "Open Command Palette",
         "category": "menubar",
         "icon": "$(symbol-color)"
       }
@@ -72,17 +65,17 @@
       {
         "title": "vsCode Menu Bar configuration",
         "properties": {
-          "extension.save": {
+          "workbench.action.files.save": {
             "type": "boolean",
             "default": true,
             "description": "show icon for save active file"
           },
-          "extension.saveAll": {
+          "workbench.action.files.saveAll": {
             "type": "boolean",
             "default": true,
             "description": "show icon to save all active files"
           },
-          "extension.beautify": {
+          "editor.action.formatSelection": {
             "type": "boolean",
             "default": true,
             "description": "show icon for beautify active file"
@@ -92,15 +85,15 @@
             "default": true,
             "description": "show icon for toggle line comment"
           },
-          "extension.toggleTerminal": {
+          "workbench.action.terminal.toggleTerminal": {
             "type": "boolean",
             "default": false,
             "description": "show icon for toggle terminal"
           },
-          "extension.showCommands": {
+          "workbench.action.showCommands": {
             "type": "boolean",
             "default": false,
-            "description": "show icon for 'Open command pallet / Show all commands'"
+            "description": "show icon for Open Command Palette"
           }
         }
       }
@@ -108,34 +101,34 @@
     "menus": {
       "editor/title": [
         {
-          "when": "!isInDiffEditor && !markdownPreviewFocus && config.extension.save",
+          "when": "!isInDiffEditor && !markdownPreviewFocus && config.workbench.action.files.save",
           "command": "extension.save",
-          "group": "navigation@2"
+          "group": "navigation@10"
         },
         {
-          "when": "!isInDiffEditor && !markdownPreviewFocus && config.extension.saveAll",
+          "when": "!isInDiffEditor && !markdownPreviewFocus && config.workbench.action.files.saveAll",
           "command": "extension.saveAll",
-          "group": "navigation@3"
+          "group": "navigation@11"
         },
         {
-          "when": "!isInDiffEditor && !markdownPreviewFocus && config.extension.beautify",
+          "when": "!isInDiffEditor && !markdownPreviewFocus && config.editor.action.formatSelection",
           "command": "extension.beautify",
-          "group": "navigation@4"
+          "group": "navigation@12"
         },
         {
           "when": "config.extension.lineComment",
           "command": "extension.lineComment",
-          "group": "navigation@5"
+          "group": "navigation@13"
         },
         {
-          "when": "config.extension.toggleTerminal",
+          "when": "config.workbench.action.terminal.toggleTerminal",
           "command": "extension.toggleTerminal",
-          "group": "navigation@6"
+          "group": "navigation@14"
         },
         {
-          "when": "config.extension.showCommands",
+          "when": "config.workbench.action.showCommands",
           "command": "extension.showCommands",
-          "group": "navigation@7"
+          "group": "navigation@15"
         }
       ]
     }
@@ -149,14 +142,17 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.97.0",
+    "@types/vscode": "^1.150.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "18.x",
-    "@typescript-eslint/eslint-plugin": "^8.22.0",
-    "@typescript-eslint/parser": "^8.22.0",
-    "eslint": "^9.19.0",
-    "typescript": "^5.7.3",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.1"
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
   }
 }
